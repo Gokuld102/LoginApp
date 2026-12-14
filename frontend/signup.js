@@ -20,7 +20,7 @@ signupForm.addEventListener("submit", async function(event) {
 
     try {
 
-        const response = await fetch("http://localhost:3000/signup", {
+        const response = await fetch("https://myapp-backend-ei77.onrender.com/signup", {
 
             method: "POST",
 
