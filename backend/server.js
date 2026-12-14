@@ -10,18 +10,20 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.get("/", function(req, res) {
+// Home route
+app.get("/", function (req, res) {
     res.send("Backend Server is Running!");
 });
 
+// Signup route
 app.post("/signup", async (req, res) => {
     try {
         const { username, email, password } = req.body;
 
-        // Hash the password
+        // Hash password
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        // Save user in MongoDB
+        // Create new user
         const newUser = new User({
             username: username,
             email: email,
@@ -35,7 +37,7 @@ app.post("/signup", async (req, res) => {
         });
 
     } catch (error) {
-        console.log(error);
+        console.log("Signup Error:", error);
 
         res.status(500).json({
             message: "Signup failed"
@@ -43,11 +45,12 @@ app.post("/signup", async (req, res) => {
     }
 });
 
+// Login route
 app.post("/login", async (req, res) => {
     try {
         const { email, password } = req.body;
 
-        // Find user by email
+        // Find user
         const user = await User.findOne({ email: email });
 
         if (!user) {
@@ -56,7 +59,7 @@ app.post("/login", async (req, res) => {
             });
         }
 
-        // Compare entered password with hashed password
+        // Compare password
         const isPasswordCorrect = await bcrypt.compare(
             password,
             user.password
@@ -69,12 +72,12 @@ app.post("/login", async (req, res) => {
         }
 
         res.status(200).json({
-       message: "Login successful!",
-       username: user.username
-});
+            message: "Login successful!",
+            username: user.username
+        });
 
     } catch (error) {
-        console.log(error);
+        console.log("Login Error:", error);
 
         res.status(500).json({
             message: "Login failed"
@@ -82,20 +85,16 @@ app.post("/login", async (req, res) => {
     }
 });
 
-    mongoose.connect(process.env.MONGODB_URI)
-    .then(function() {
-
+// Connect MongoDB Atlas and start server
+mongoose.connect(process.env.MONGODB_URI)
+    .then(function () {
         console.log("MongoDB Connected Successfully!");
 
-        app.listen(3000, function() {
-            console.log("Server running on port 3000");
+        app.listen(process.env.PORT || 3000, function () {
+            console.log("Server running");
         });
-
     })
-    .catch(function(error) {
-
+    .catch(function (error) {
         console.log("MongoDB Connection Failed!");
         console.log(error);
-
     });
-
