@@ -82,7 +82,7 @@ app.post("/login", async (req, res) => {
     }
 });
 
-mongoose.connect("mongodb://127.0.0.1:27017/Loginapp")
+    mongoose.connect(process.env.MONGODB_URI)
     .then(function() {
 
         console.log("MongoDB Connected Successfully!");
