@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <div class="dashboard">
+        <div class="welcome-card">
+            <div class="icon">👋</div>
+
+            <h1>Hey, Welcome <span id="username">User</span>!</h1>
+
+            <p class="subtitle">
+                We're happy to have you here.
+            </p>
+
+            <div class="datetime-card">
+                <p class="date-label">TODAY'S DATE</p>
+                <h2 id="date">Loading date...</h2>
+
+                <p class="time-label">CURRENT TIME</p>
+                <h1 id="time">00:00:00</h1>
+            </div>
+
+            <button id="logoutBtn">Logout</button>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
